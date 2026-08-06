@@ -65,16 +65,73 @@ dotfiles/
 
 ### 0. Prérequis Windows (à installer manuellement, pas de CLI universelle)
 
+#### 0.1 — Installer WSL2 + Ubuntu (Windows neuf, jamais eu WSL avant)
+
+Ouvre **PowerShell en administrateur** (clic droit sur le menu Démarrer → Terminal (Admin)) :
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+Cette commande fait plusieurs choses automatiquement :
+- Active les fonctionnalités Windows nécessaires (Plateforme de machine virtuelle, Sous-système Windows pour Linux)
+- Télécharge et installe le noyau Linux de WSL2
+- Télécharge et installe la distribution Ubuntu
+
+**Redémarre Windows** quand demandé (obligatoire, sinon WSL2 ne fonctionne pas).
+
+Après le redémarrage, Ubuntu se lance automatiquement dans une fenêtre de terminal et demande de créer un compte :
+```
+Enter new UNIX username: (choisis un nom, ex: jeremy)
+New password: (mot de passe pour ce compte Linux, différent du mot de passe Windows)
+Retype new password:
+```
+
+> Ce compte Linux est **local à Ubuntu**, aucun lien avec ton compte Microsoft/Windows.
+> Retiens bien ce mot de passe — il est redemandé pour toute commande `sudo`.
+
+**Vérifie que tout est bien en place :**
+```powershell
+wsl -l -v
+```
+Tu dois voir `Ubuntu` avec `VERSION 2` (pas 1).
+
+**Mets à jour WSL pour avoir la dernière version du moteur :**
+```powershell
+wsl --update
+```
+
+#### 0.2 — Si WSL est déjà installé mais pas Ubuntu (autre distro présente)
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+#### 0.3 — Vérifier que la virtualisation est activée (si l'installation échoue)
+
+WSL2 nécessite la virtualisation activée au niveau du BIOS/UEFI. Si `wsl --install` échoue :
+1. Redémarre et entre dans le BIOS (touche Suppr/F2/F10 selon la carte mère, souvent affiché au démarrage)
+2. Cherche une option **Intel VT-x** ou **AMD-V** (parfois nommée "Virtualization Technology")
+3. Active-la, sauvegarde, redémarre
+
+#### 0.4 — Reste des logiciels (interfaces graphiques, à installer manuellement)
+
 | Logiciel | Lien |
 |----------|------|
-| WSL2 + Ubuntu | `wsl --install -d Ubuntu` dans PowerShell admin |
 | Docker Desktop | https://www.docker.com/products/docker-desktop/ |
 | VSCode | https://code.visualstudio.com/ |
-| Windows Terminal | Microsoft Store |
+| Windows Terminal | Microsoft Store (souvent déjà présent sur Windows 11) |
 | DBeaver Community | https://dbeaver.io/download/ |
 | Insomnia | https://insomnia.rest/download |
 | PowerShell 7 | `winget install Microsoft.PowerShell` |
-| Police JetBrains Mono | https://www.jetbrains.com/mono/ (installer tous les .ttf) |
+| Police JetBrains Mono | https://www.jetbrains.com/mono/ (télécharger, extraire, installer tous les .ttf) |
+| GitHub CLI (Windows) | `winget install GitHub.cli` (optionnel si déjà géré côté WSL2) |
+
+**Pour Docker Desktop**, après installation :
+1. Lance Docker Desktop
+2. `Settings > General` → coche **"Use the WSL 2 based engine"**
+3. `Settings > Resources > WSL Integration` → active le switch sur **Ubuntu**
+4. Apply & Restart
 
 ### 1. Cloner ce repo dans Ubuntu (WSL2)
 
@@ -131,6 +188,15 @@ Ce script installe automatiquement :
 6. Vérifie que Docker Desktop utilise bien le backend WSL2 :
    `Settings > General > Use the WSL 2 based engine` ✓
    `Settings > Resources > WSL Integration` → active `Ubuntu` ✓
+
+7. Authentifie GitHub CLI (permet de faire `git push` et `gh repo create` sans mot de passe) :
+   ```bash
+   gh auth login
+   ```
+   Choisir : `GitHub.com` → `HTTPS` → `Login with a web browser`.
+   Un code à usage unique s'affiche, et `wslview` (installé par `install.sh`) ouvre automatiquement
+   la page d'autorisation dans le navigateur Windows. Colle le code, valide, reviens au terminal,
+   appuie sur Entrée. Vérifie avec `gh auth status`.
 
 ---
 

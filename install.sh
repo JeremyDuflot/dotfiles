@@ -39,7 +39,12 @@ corepack enable
 corepack prepare pnpm@latest --activate
 
 echo "=== 6/8 : Outils CLI pro ==="
-sudo apt install -y ripgrep fd-find bat jq htop tmux
+sudo apt install -y ripgrep fd-find bat jq htop tmux wslu gh
+
+echo "=== 6bis/8 : Navigateur par défaut pour WSL2 (ouvre les liens sur Windows) ==="
+if ! grep -q "BROWSER=\"wslview\"" "$HOME/.zshrc" 2>/dev/null; then
+  echo 'export BROWSER="wslview"' >> "$HOME/.zshrc"
+fi
 
 echo "=== 7/8 : Paquets npm globaux ==="
 # pnpm est géré par corepack (étape 5), on ne le réinstalle pas ici
