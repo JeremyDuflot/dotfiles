@@ -1,0 +1,29 @@
+[user]
+	name = Jeremy Duflot
+	email = jeremy60.duflot60@gmail.com
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = true
+
+[core]
+	editor = code --wait
+	autocrlf = input
+
+[color]
+	ui = auto
+
+[alias]
+	st = status
+	co = checkout
+	br = branch
+	cm = commit -m
+	last = log -1 HEAD
+	unstage = reset HEAD --
+	lg = log --oneline --graph --decorate --all
+	amend = commit --amend --no-edit
+
+[credential]
+	helper = cache --timeout=3600

@@ -1,0 +1,43 @@
+# Extensions VSCode — Environnement Full-Stack (WSL2 + Angular + Laravel + Next.js/Vite)
+# Installation en masse : voir scripts/install-vscode-extensions.sh
+
+# --- Core / WSL / Docker / Git ---
+ms-vscode-remote.remote-wsl
+ms-azuretools.vscode-docker
+eamodio.gitlens
+usernamehw.errorlens
+
+# --- Angular / Laravel ---
+angular.ng-template
+bmewburn.vscode-intelephense-client
+dbaeumer.vscode-eslint
+esbenp.prettier-vscode
+
+# --- JavaScript / TypeScript / Next.js / Vite ---
+dsznajder.es7-react-js-snippets
+ms-vscode.vscode-typescript-next
+styled-components.vscode-styled-components
+Vite.vscode-vite
+bradlc.vscode-tailwindcss
+pflannery.vscode-versionlens
+mikestead.dotenv
+wayou.vscode-todo-highlight
+
+# --- Tests (Jest + Vitest) ---
+orta.vscode-jest
+firsttris.vscode-jest-runner
+ZixuanChen.vitest-explorer
+
+# --- Qualité de vie ---
+PKief.material-icon-theme
+zhuangtongfa.one-dark-pro
+christian-kohler.path-intellisense
+streetsidesoftware.code-spell-checker
+formulahendry.auto-rename-tag
+naumovs.color-highlight
+wix.vscode-import-cost
+
+# --- IA (optionnel selon abonnements) ---
+GitHub.copilot
+GitHub.copilot-chat
+# claude-code (installé via npm, pas le marketplace VSCode)

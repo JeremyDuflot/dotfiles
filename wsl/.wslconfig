@@ -1,0 +1,20 @@
+[wsl2]
+# RAM max allouée à Linux : suffit largement pour Node + Docker + Laravel Sail
+# Ajuste selon ta RAM totale : ~1/3 de ta RAM totale est un bon point de départ
+memory=10GB
+
+# Nombre de coeurs CPU dédiés à WSL2 (laisse le reste pour Windows/gaming/montage)
+processors=6
+
+# Taille du fichier d'échange (swap) si la RAM allouée est saturée
+swap=2GB
+
+# Permet à Docker (dans WSL2) d'être accessible via localhost sur Windows
+localhostForwarding=true
+
+# Désactive WSLg (applications graphiques Linux) - inutile pour du dev web
+guiApplications=false
+
+# NOTE: la clé "autoMemoryReclaim=dropcache" nécessite une version très récente
+# de WSL. Si "wsl --update" ne suffit pas, ne pas l'ajouter — cause une erreur
+# de démarrage sur certaines versions.
